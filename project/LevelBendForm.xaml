@@ -1,0 +1,48 @@
+﻿<UserControl x:Class="RevitProjectDataAddin.LevelBendForm"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:RevitProjectDataAddin"
+             mc:Ignorable="d" Background="White" Width="400">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <!-- Nội dung động -->
+            <RowDefinition Height="Auto"/>
+            <!-- Nút OK -->
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="ContentGrid" Grid.Row="0">
+            <Grid.RowDefinitions>
+                <!-- Dòng động sẽ được thêm từ code-behind -->
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <!-- 段 Label -->
+                <ColumnDefinition Width="50"/>
+                <!-- LevelTextBox -->
+                <ColumnDefinition Width="10"/>
+                <!-- spacing -->
+                <ColumnDefinition Width="Auto"/>
+                <!-- 曲げ Label -->
+                <ColumnDefinition Width="50"/>
+                <!-- BendTextBox -->
+                <ColumnDefinition Width="10"/>
+                <!-- spacing -->
+                <ColumnDefinition Width="Auto"/>
+                <!-- X Offset Label -->
+                <ColumnDefinition Width="50"/>
+                <!-- XOffsetTextBox -->
+                <ColumnDefinition Width="10"/>
+                <!-- spacing -->
+                <ColumnDefinition Width="Auto"/>
+                <!-- Y Offset Label -->
+                <ColumnDefinition Width="50"/>
+                <!-- YOffsetTextBox -->
+            </Grid.ColumnDefinitions>
+        </Grid>
+
+        <Button x:Name="OkButton" Content="OK" Grid.Row="1" Margin="0,10,0,0" Width="60" HorizontalAlignment="Center" Click="OkButton_Click"/>
+    </Grid>
+</UserControl>

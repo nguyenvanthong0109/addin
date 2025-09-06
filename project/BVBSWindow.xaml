@@ -1,0 +1,91 @@
+﻿<Window x:Class="RevitProjectDataAddin.BVBSWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="加工帳 ・エフの作成" Height="900" Width="1400"
+        FontFamily="Yu Gothic" FontSize="20"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <!-- Row mới cho 3 button dưới -->
+        </Grid.RowDefinitions>
+
+        <!-- Bộ lọc và nhập cách thức -->
+        <Border BorderBrush="Silver" BorderThickness="1" Padding="20" Grid.Row="0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left group -->
+                <GroupBox Header="鉄筋フィルター" FontSize="24" Margin="10" Padding="10" Grid.Column="0">
+                    <StackPanel x:Name="TopLeftPanel" Orientation="Vertical">
+                        <RadioButton Content="プロジェクト内の全ての鉄筋を取得する" IsChecked="{Binding AllInProject}" FontSize="16" Margin="3"/>
+                        <RadioButton Content="現在のビュー内の全ての鉄筋を取得する" IsChecked="{Binding AllInCurrentView}" FontSize="16" Margin="3"/>
+                        <RadioButton Content="選択中の鉄筋を取得する" IsChecked="{Binding SelectedOnly}" FontSize="16" Margin="3"/>
+                        <RadioButton Content="フィルターに基づいて鉄筋を取得する" IsChecked="{Binding ByParameter}" FontSize="16" Margin="3"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Right group -->
+                <GroupBox Header="入力方式" FontSize="24" Margin="10" Padding="10" Grid.Column="1">
+                    <StackPanel x:Name="TopRightPanel" Orientation="Vertical">
+                        <RadioButton Content="外外寸法で鉄筋長さを入力する" IsChecked="{Binding OuterToOuter}" FontSize="18" Margin="3"/>
+                        <RadioButton Content="直線寸法で鉄筋長さを入力する" IsChecked="{Binding BySegments}" FontSize="18" Margin="3"/>
+                    </StackPanel>
+                </GroupBox>
+            </Grid>
+        </Border>
+
+        <!-- Nút lấy dữ liệu -->
+        <Grid Grid.Row="1" Margin="0,20,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Content="Revitからデータを取得する" 
+                    Click="LoadButtonData_Click" 
+                    FontSize="16" Height="45" Width="250" Margin="200,0"
+                    HorizontalAlignment="Left"
+                    Grid.Column="0"/>
+
+            <Button Content="データを手動入力する" 
+                    Click="ManualInputButton_Click" 
+                    FontSize="16" Height="45" Width="250" Margin="200,0"
+                    HorizontalAlignment="Right"
+                    Grid.Column="1"/>
+        </Grid>
+
+        <!-- Dữ liệu hiển thị -->
+        <GroupBox Grid.Row="2" Header="加工帳・絵符データ プレビュー" FontSize="24" Padding="10">
+            <DataGrid AutoGenerateColumns="False" FontSize="16"
+                      CanUserAddRows="False" CanUserDeleteRows="False" IsReadOnly="True"
+                      SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="All"
+                      Name="DataGridPreview"
+                      SelectionChanged="DataGridPreview_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="加工帳・絵符データ" Binding="{Binding Kakoucho_EifuName}" Width="*" />
+                    <DataGridTextColumn Header="更新日時" Binding="{Binding UpdatedAt}" Width="200" />
+                    <DataGridTextColumn Header="作成者" Binding="{Binding CreatedBy}" Width="150" />
+                    <DataGridTextColumn Header="最終更新者" Binding="{Binding LastUpdatedBy}" Width="150" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+
+        <!-- Button thao tác -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0" >
+            <Button Content="開く" Click="OpenSelectedData_Click" 
+                    FontSize="16" Height="45" Width="200" Margin="30,0"/>
+            <Button Content="名前の変更" Click="RenameSelectedData_Click"
+                    FontSize="16" Height="45" Width="200" Margin="30,0"/>
+            <Button Content="削除" Click="DeleteSelectedData_Click"
+                    FontSize="16" Height="45" Width="200" Margin="30,0"/>
+        </StackPanel>
+    </Grid>
+</Window>
